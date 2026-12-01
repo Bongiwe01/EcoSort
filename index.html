@@ -1,76 +1,1019 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EcoSort - Waste Sorting Helper</title>
-    <link rel="stylesheet" href="styles/styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="EcoSort helps you discover how to responsibly sort and dispose of everyday waste."
+    >
+
+    <title>EcoSort — Don't Guess. Sort It Right.</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Styles and lightweight SVG icon set -->
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
+
 <body>
-<h1>EcoSort</h1>
-<p class="tagline">Your quick guide to sorting everyday items ♻️</p>
 
-<!-- Search Bar -->
-<div class="search-bar">
-    <input type="text" id="searchInput" placeholder="Search for an item: plastic bottle, banana peel, batteries..." />
-    <button id="searchBtn">Search</button>
-</div>
+    <!-- NAVIGATION -->
 
-<!-- Results Section -->
-<div id="results" class="results">
-    <p>No results yet. Type an item above to see how to dispose of it.</p>
-</div>
+    <header class="site-header">
+        <nav class="navbar container">
 
-<!-- Filter Cards -->
-<div class="filters">
-    <!-- Recycle Card -->
-    <div class="filter-card" onclick="filterByCategory('Recycle')">
-        <div class="filter-card-inner">
-            <div class="filter-card-front recycle">♻️ Recycle</div>
-            <div class="filter-card-back recycle">
-                <p>Items that can be converted into reusable material.</p>
-                <p>Click to see recyclable items</p>
+            <a href="#home" class="logo" aria-label="EcoSort home">
+                <span class="logo-icon"><i data-lucide="recycle" aria-hidden="true"></i></span>
+                <span class="logo-text">Eco<span>Sort</span></span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+            >
+                <i data-lucide="menu" aria-hidden="true"></i>
+            </button>
+
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#explore" class="nav-link">Explore</a>
+                <a href="#learn" class="nav-link">Learn</a>
+                <a href="#game" class="nav-link">Sort It!</a>
+                <a href="#impact" class="nav-link">My Impact</a>
             </div>
+
+            <a href="#game" class="nav-cta">
+                Play <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </a>
+
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero" id="home">
+
+            <!-- Decorative background shapes -->
+            <div class="hero-shape hero-shape-one"></div>
+            <div class="hero-shape hero-shape-two"></div>
+
+            <!-- Floating decorative elements -->
+            <div class="floating-element floating-leaf-one" aria-hidden="true">
+                <i data-lucide="sprout" aria-hidden="true"></i>
+            </div>
+
+            <div class="floating-element floating-leaf-two" aria-hidden="true">
+                <i data-lucide="leaf" aria-hidden="true"></i>
+            </div>
+
+            <div class="floating-element floating-recycle" aria-hidden="true">
+                <i data-lucide="recycle" aria-hidden="true"></i>
+            </div>
+
+            <div class="floating-element floating-bottle" aria-hidden="true">
+                <i data-lucide="glass-water" aria-hidden="true"></i>
+            </div>
+
+            <div class="floating-element floating-box" aria-hidden="true">
+                <i data-lucide="package" aria-hidden="true"></i>
+            </div>
+
+
+            <div class="container hero-content">
+
+                <div class="hero-copy">
+
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        A smarter way to sort your waste
+                    </div>
+
+                    <h1>
+                        Don't guess.
+                        <span>Sort it right.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Discover where everyday items belong and learn how
+                        small disposal choices can make a bigger difference.
+                    </p>
+
+
+                    <!-- Main search -->
+                    <div class="hero-search-wrapper">
+
+                        <form class="search-form" id="search-form">
+
+                            <span class="search-icon" aria-hidden="true">
+                                <i data-lucide="search" aria-hidden="true"></i>
+                            </span>
+
+                            <input
+                                type="search"
+                                id="search-input"
+                                class="search-input"
+                                placeholder="What are you throwing away?"
+                                autocomplete="off"
+                                aria-label="Search for a waste item"
+                            >
+
+                            <button
+                                type="submit"
+                                class="search-button"
+                                aria-label="Search"
+                            >
+                                Search
+                            </button>
+
+                        </form>
+
+                        <div class="search-suggestions">
+                            <span>Try:</span>
+
+                            <button type="button" class="suggestion">
+                                Plastic bottle
+                            </button>
+
+                            <button type="button" class="suggestion">
+                                Banana peel
+                            </button>
+
+                            <button type="button" class="suggestion">
+                                Battery
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Hero visual -->
+                <div class="hero-visual" aria-hidden="true">
+
+                    <div class="hero-orbit orbit-one"></div>
+                    <div class="hero-orbit orbit-two"></div>
+
+                    <div class="hero-visual-card">
+
+                        <div class="visual-card-top">
+                            <span>Today's reminder</span>
+                            <span class="visual-status"><i data-lucide="check-circle-2" aria-hidden="true"></i></span>
+                        </div>
+
+                        <div class="visual-bottle">
+                            <i data-lucide="glass-water" aria-hidden="true"></i>
+                        </div>
+
+                        <h3>
+                            Every item has<br>
+                            a better place.
+                        </h3>
+
+                        <div class="visual-category">
+                            <span><i data-lucide="recycle" aria-hidden="true"></i></span>
+                            Recyclable
+                        </div>
+
+                    </div>
+
+                    <div class="visual-leaf visual-leaf-one">
+                        <i data-lucide="sprout" aria-hidden="true"></i>
+                    </div>
+
+                    <div class="visual-leaf visual-leaf-two">
+                        <i data-lucide="leaf" aria-hidden="true"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Hero bottom information -->
+            <div class="container hero-bottom">
+
+                <div class="hero-stat">
+                    <strong>40+</strong>
+                    <span>Everyday items</span>
+                </div>
+
+                <div class="hero-divider"></div>
+
+                <div class="hero-stat">
+                    <strong>5</strong>
+                    <span>Waste categories</span>
+                </div>
+
+                <div class="hero-divider"></div>
+
+                <div class="hero-stat">
+                    <strong>1</strong>
+                    <span>Smarter choice</span>
+                </div>
+
+                <div class="hero-scroll">
+                    <span>Scroll to explore</span>
+                    <span class="scroll-arrow"><i data-lucide="arrow-down" aria-hidden="true"></i></span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SEARCH RESULTS -->
+
+        <section class="results-section section" id="results">
+
+            <div class="container">
+
+                <div class="results-header">
+
+                    <div>
+                        <span class="section-label">
+                            WASTE FINDER
+                        </span>
+
+                        <h2>
+                            Find your item.
+                        </h2>
+                    </div>
+
+                    <button
+                        class="clear-results"
+                        id="clear-results"
+                        type="button"
+                    >
+                        Clear search
+                    </button>
+
+                </div>
+
+
+                <!-- Empty state -->
+                <div class="results-empty" id="results-empty">
+
+                    <div class="empty-icon">
+                        <i data-lucide="search" aria-hidden="true"></i>
+                    </div>
+
+                    <h3>
+                        What are you looking for?
+                    </h3>
+
+                    <p>
+                        Search for an everyday item above and we'll show you
+                        exactly where it belongs.
+                    </p>
+
+                </div>
+
+
+                <!-- Dynamic results will be inserted here -->
+                <div
+                    class="results-container"
+                    id="results-container"
+                    aria-live="polite"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!--CATEGORY EXPLORER -->
+
+        <section class="category-section section" id="explore">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-label">
+                            EXPLORE
+                        </span>
+
+                        <h2>
+                            Where does it belong?
+                        </h2>
+                    </div>
+
+                    <p>
+                        Start with a category or search for a specific item.
+                        We'll help you figure out the next step.
+                    </p>
+
+                </div>
+
+
+                <div class="category-grid">
+
+                    <button
+                        class="category-card category-recycle"
+                        data-category="Recycle"
+                        type="button"
+                    >
+                        <div class="category-icon">
+                            <i data-lucide="recycle" aria-hidden="true"></i>
+                        </div>
+
+                        <div class="category-content">
+                            <span class="category-number">01</span>
+
+                            <h3>Recycle</h3>
+
+                            <p>
+                                Give useful materials another life.
+                            </p>
+                        </div>
+
+                        <span class="category-arrow"><i data-lucide="arrow-up-right" aria-hidden="true"></i></span>
+                    </button>
+
+
+                    <button
+                        class="category-card category-compost"
+                        data-category="Compost"
+                        type="button"
+                    >
+                        <div class="category-icon">
+                            <i data-lucide="sprout" aria-hidden="true"></i>
+                        </div>
+
+                        <div class="category-content">
+                            <span class="category-number">02</span>
+
+                            <h3>Compost</h3>
+
+                            <p>
+                                Return organic waste back to nature.
+                            </p>
+                        </div>
+
+                        <span class="category-arrow"><i data-lucide="arrow-up-right" aria-hidden="true"></i></span>
+                    </button>
+
+
+                    <button
+                        class="category-card category-trash"
+                        data-category="Trash"
+                        type="button"
+                    >
+                        <div class="category-icon">
+                            <i data-lucide="trash-2" aria-hidden="true"></i>
+                        </div>
+
+                        <div class="category-content">
+                            <span class="category-number">03</span>
+
+                            <h3>Trash</h3>
+
+                            <p>
+                                Know when there's no better option.
+                            </p>
+                        </div>
+
+                        <span class="category-arrow"><i data-lucide="arrow-up-right" aria-hidden="true"></i></span>
+                    </button>
+
+
+                    <button
+                        class="category-card category-hazardous"
+                        data-category="Hazardous"
+                        type="button"
+                    >
+                        <div class="category-icon">
+                            <i data-lucide="alert-triangle" aria-hidden="true"></i>
+                        </div>
+
+                        <div class="category-content">
+                            <span class="category-number">04</span>
+
+                            <h3>Hazardous</h3>
+
+                            <p>
+                                Handle potentially harmful items carefully.
+                            </p>
+                        </div>
+
+                        <span class="category-arrow"><i data-lucide="arrow-up-right" aria-hidden="true"></i></span>
+                    </button>
+
+
+                    <button
+                        class="category-card category-donate"
+                        data-category="Donate"
+                        type="button"
+                    >
+                        <div class="category-icon">
+                            <i data-lucide="heart-handshake" aria-hidden="true"></i>
+                        </div>
+
+                        <div class="category-content">
+                            <span class="category-number">05</span>
+
+                            <h3>Donate</h3>
+
+                            <p>
+                                Give useful things a second home.
+                            </p>
+                        </div>
+
+                        <span class="category-arrow"><i data-lucide="arrow-up-right" aria-hidden="true"></i></span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WASTE JOURNEY-->
+
+        <section class="journey-section section">
+
+            <div class="container">
+
+                <div class="section-heading centered">
+
+                    <span class="section-label">
+                        THE JOURNEY
+                    </span>
+
+                    <h2>
+                        What happens after you sort?
+                    </h2>
+
+                    <p>
+                        Your waste doesn't simply disappear. The way you sort
+                        it determines what happens next.
+                    </p>
+
+                </div>
+
+
+                <div class="journey">
+
+                    <div class="journey-line"></div>
+
+
+                    <div class="journey-step">
+
+                        <div class="journey-icon">
+                            <i data-lucide="house" aria-hidden="true"></i>
+                        </div>
+
+                        <span class="journey-number">
+                            01
+                        </span>
+
+                        <h3>
+                            You
+                        </h3>
+
+                        <p>
+                            Make a disposal decision.
+                        </p>
+
+                    </div>
+
+
+                    <div class="journey-step">
+
+                        <div class="journey-icon">
+                            <i data-lucide="recycle" aria-hidden="true"></i>
+                        </div>
+
+                        <span class="journey-number">
+                            02
+                        </span>
+
+                        <h3>
+                            Sort
+                        </h3>
+
+                        <p>
+                            Put it where it belongs.
+                        </p>
+
+                    </div>
+
+
+                    <div class="journey-step">
+
+                        <div class="journey-icon">
+                            <i data-lucide="truck" aria-hidden="true"></i>
+                        </div>
+
+                        <span class="journey-number">
+                            03
+                        </span>
+
+                        <h3>
+                            Collect
+                        </h3>
+
+                        <p>
+                            Waste begins its next journey.
+                        </p>
+
+                    </div>
+
+
+                    <div class="journey-step">
+
+                        <div class="journey-icon">
+                            <i data-lucide="settings" aria-hidden="true"></i>
+                        </div>
+
+                        <span class="journey-number">
+                            04
+                        </span>
+
+                        <h3>
+                            Process
+                        </h3>
+
+                        <p>
+                            Materials are handled appropriately.
+                        </p>
+
+                    </div>
+
+
+                    <div class="journey-step">
+
+                        <div class="journey-icon">
+                            <i data-lucide="globe" aria-hidden="true"></i>
+                        </div>
+
+                        <span class="journey-number">
+                            05
+                        </span>
+
+                        <h3>
+                            New life
+                        </h3>
+
+                        <p>
+                            Useful materials can become something new.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- IMPACT -->
+
+        <section class="impact-section section" id="impact">
+
+            <div class="container impact-container">
+
+                <div class="impact-copy">
+
+                    <span class="section-label">
+                        YOUR IMPACT
+                    </span>
+
+                    <h2>
+                        Small choices.
+                        <span>Real impact.</span>
+                    </h2>
+
+                    <p>
+                        Every item you learn about is one more opportunity
+                        to make a smarter disposal decision.
+                    </p>
+
+                    <a href="#game" class="primary-button">
+                        Start sorting
+                        <i data-lucide="arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="impact-card">
+
+                    <div class="impact-card-header">
+                        <span>Your Eco Journey</span>
+                        <span><i data-lucide="sprout" aria-hidden="true"></i></span>
+                    </div>
+
+                    <div class="impact-stats">
+
+                        <div class="impact-stat">
+                            <strong id="items-sorted">0</strong>
+                            <span>Items explored</span>
+                        </div>
+
+                        <div class="impact-stat">
+                            <strong id="recyclables-found">0</strong>
+                            <span>Recyclables found</span>
+                        </div>
+
+                        <div class="impact-stat">
+                            <strong id="eco-score">0%</strong>
+                            <span>Eco score</span>
+                        </div>
+
+                    </div>
+
+                    <div class="impact-message">
+                        <span><i data-lucide="globe" aria-hidden="true"></i></span>
+                        <p>
+                            Your journey starts with one item.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SORT IT GAME -->
+
+        <section class="game-section section" id="game">
+
+            <div class="container">
+
+                <div class="game-header">
+
+                    <div>
+                        <span class="section-label">
+                            SORT IT!
+                        </span>
+
+                        <h2>
+                            Think you can sort it?
+                        </h2>
+
+                        <p>
+                            Put your waste-sorting knowledge to the test.
+                        </p>
+                    </div>
+
+                    <div class="game-score">
+
+                        <span>Score</span>
+
+                        <strong id="game-score">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="game-card">
+
+                    <div class="game-progress">
+
+                        <div class="game-progress-info">
+                            <span>
+                                Question <strong id="question-number">1</strong>
+                            </span>
+
+                            <span>
+                                <i data-lucide="flame" aria-hidden="true"></i> <strong id="streak">0</strong> streak
+                            </span>
+                        </div>
+
+                        <div class="progress-track">
+                            <div
+                                class="progress-bar"
+                                id="game-progress"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="game-question">
+
+                        <div
+                            class="game-item-icon"
+                            id="game-item-icon"
+                        >
+                            <i data-lucide="apple" aria-hidden="true"></i>
+                        </div>
+
+                        <span>
+                            WHERE DOES IT GO?
+                        </span>
+
+                        <h3 id="game-item">
+                            Banana Peel
+                        </h3>
+
+                    </div>
+
+
+                    <div class="game-options">
+
+                        <button
+                            type="button"
+                            class="game-option"
+                            data-answer="Recycle"
+                        >
+                            <span><i data-lucide="recycle" aria-hidden="true"></i></span>
+                            Recycle
+                        </button>
+
+                        <button
+                            type="button"
+                            class="game-option"
+                            data-answer="Compost"
+                        >
+                            <span><i data-lucide="sprout" aria-hidden="true"></i></span>
+                            Compost
+                        </button>
+
+                        <button
+                            type="button"
+                            class="game-option"
+                            data-answer="Trash"
+                        >
+                            <span><i data-lucide="trash-2" aria-hidden="true"></i></span>
+                            Trash
+                        </button>
+
+                        <button
+                            type="button"
+                            class="game-option"
+                            data-answer="Hazardous"
+                        >
+                            <span><i data-lucide="alert-triangle" aria-hidden="true"></i></span>
+                            Hazardous
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="game-feedback"
+                        id="game-feedback"
+                        aria-live="polite"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LEARN -->
+
+        <section class="learn-section section" id="learn">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="section-label">
+                            LEARN
+                        </span>
+
+                        <h2>
+                            Become a waste expert.
+                        </h2>
+
+                    </div>
+
+                    <p>
+                        Understanding waste makes making better choices
+                        much easier.
+                    </p>
+
+                </div>
+
+
+                <div class="learn-grid">
+
+                    <article class="learn-card learn-card-large">
+
+                        <div class="learn-card-icon">
+                            <i data-lucide="recycle" aria-hidden="true"></i>
+                        </div>
+
+                        <div>
+
+                            <span>
+                                RECYCLING 101
+                            </span>
+
+                            <h3>
+                                What actually happens to your recycling?
+                            </h3>
+
+                            <button type="button">
+                                Explore topic →
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="learn-card">
+
+                        <div class="learn-card-icon">
+                            <i data-lucide="sprout" aria-hidden="true"></i>
+                        </div>
+
+                        <span>
+                            COMPOSTING
+                        </span>
+
+                        <h3>
+                            Give organic waste a second life.
+                        </h3>
+
+                        <button type="button">
+                            Learn more →
+                        </button>
+
+                    </article>
+
+
+                    <article class="learn-card">
+
+                        <div class="learn-card-icon">
+                            <i data-lucide="battery" aria-hidden="true"></i>
+                        </div>
+
+                        <span>
+                            E-WASTE
+                        </span>
+
+                        <h3>
+                            Not everything belongs in the bin.
+                        </h3>
+
+                        <button type="button">
+                            Learn more →
+                        </button>
+
+                    </article>
+
+
+                    <article class="learn-card">
+
+                        <div class="learn-card-icon">
+                            <i data-lucide="lightbulb" aria-hidden="true"></i>
+                        </div>
+
+                        <span>
+                            DID YOU KNOW?
+                        </span>
+
+                        <h3>
+                            Recycling myths you might believe.
+                        </h3>
+
+                        <button type="button">
+                            Discover →
+                        </button>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL CTA -->
+
+        <section class="final-cta section">
+
+            <div class="container">
+
+                <div class="final-cta-content">
+
+                    <div class="cta-decoration" aria-hidden="true">
+                        <i data-lucide="sprout" aria-hidden="true"></i>
+                    </div>
+
+                    <span class="section-label">
+                        ONE ITEM AT A TIME
+                    </span>
+
+                    <h2>
+                        Ready to sort
+                        <span>smarter?</span>
+                    </h2>
+
+                    <p>
+                        Search an item, learn something new,
+                        and make your next disposal decision count.
+                    </p>
+
+                    <a href="#home" class="primary-button">
+                        Find an item
+                        <i data-lucide="arrow-up" aria-hidden="true"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER-->
+
+    <footer class="site-footer">
+
+        <div class="container footer-container">
+
+            <div class="footer-brand">
+
+                <a href="#home" class="logo">
+                    <span class="logo-icon"><i data-lucide="recycle" aria-hidden="true"></i></span>
+                    <span class="logo-text">
+                        Eco<span>Sort</span>
+                    </span>
+                </a>
+
+                <p>
+                    Don't guess. Sort it right.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="#home">Home</a>
+                <a href="#explore">Explore</a>
+                <a href="#learn">Learn</a>
+                <a href="#game">Sort It!</a>
+                <a href="#impact">My Impact</a>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    Built with HTML, CSS & JavaScript.
+                </p>
+
+                <p>
+                    <i data-lucide="recycle" aria-hidden="true"></i> Make every item count.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <div class="learn-modal" id="learn-modal" hidden role="dialog" aria-modal="true" aria-labelledby="learn-modal-title">
+        <div class="learn-modal-panel">
+            <button type="button" class="learn-modal-close" id="learn-modal-close" aria-label="Close article"><i data-lucide="x" aria-hidden="true"></i></button>
+            <span class="section-label" id="learn-modal-eyebrow">LEARN</span>
+            <h2 id="learn-modal-title"></h2>
+            <p id="learn-modal-body"></p>
         </div>
     </div>
 
-    <!-- Trash Card -->
-    <div class="filter-card" onclick="filterByCategory('Trash')">
-        <div class="filter-card-inner">
-            <div class="filter-card-front trash">🗑️ Trash</div>
-            <div class="filter-card-back trash">
-                <p>Items that can't be recycled or composted and need to be trashed.</p>
-                <p>Click to see trash items</p>
-            </div>
-        </div>
-    </div>
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
 
-    <!-- Compost Card -->
-    <div class="filter-card" onclick="filterByCategory('Compost')">
-        <div class="filter-card-inner">
-            <div class="filter-card-front compost">🌱 Compost</div>
-            <div class="filter-card-back compost">
-                <p>Items that naturally decompose to enrich soil.</p>
-                <p>Click to see compostable items</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- All Items Card -->
-    <div class="filter-card" onclick="renderResults(wasteData)">
-        <div class="filter-card-inner">
-            <div class="filter-card-front all">📦 All Items</div>
-            <div class="filter-card-back all">
-                Click to browse all items
-            </div>
-        </div>
-    </div>
-</div>
-
-<footer>
-    EcoSort © 2025 | Created by You
-</footer>
-
-<script src="scripts/script.js"></script>
 </body>
 </html>
